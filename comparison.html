@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>icm vs other agent memory approaches</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Home</a></nav>
+<article>
+<h1>icm vs other agent memory approaches</h1>
+<p>Many agent memory tools need a database, MCP server, or API key. <code>icm</code> does not.</p>
+<h2>What icm does differently</h2>
+<ul>
+<li>It stores lessons in one Markdown file.</li>
+<li>It scores lessons locally instead of using a model.</li>
+<li>It locks lesson writes to avoid races.</li>
+<li>It compacts audit entries to 256 KiB.</li>
+<li>It supports <code>--deep</code> for larger extraction.</li>
+<li>It honors <code>cleanup.enabled</code>.</li>
+</ul>
+<h2>When to use it</h2>
+<p>Use <code>icm</code> when you want portable memory that any agent can read and any developer can diff in Git.</p>
+<h2>Try it</h2>
+<pre><code>go install github.com/Akashdeep-Patra/icm-agent-memory/cmd/icm@latest
+icm init --harness auto
+icm session
+</code></pre>
+</article>
+</body>
+</html>
