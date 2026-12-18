@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>I built a self-contained memory system for coding agents</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Home</a></nav>
+<article>
+<h1>I built a self-contained memory system for coding agents</h1>
+<p>Coding agents forget. They start each session with no memory of what worked, what failed, or what the team decided. I built <code>icm-agent-memory</code> to fix that with plain files and a single Go binary.</p>
+<h2>What it does</h2>
+<p><code>icm</code> stores lessons in <code>graphify-out/memory/LESSONS.md</code>. It builds a local code graph. It cleans stale artifacts safely. It needs no database, MCP server, API key, or network.</p>
+<h2>Why developers should use it</h2>
+<ul>
+<li>Lessons survive across sessions and agents.</li>
+<li>Cleanup stays inside the repo and skips <code>.git</code>.</li>
+<li>The graph runs locally and has no runtime dependencies.</li>
+<li>It works with Claude Code, Cursor, Codex, Gemini CLI, and any agent that reads <code>AGENTS.md</code>.</li>
+</ul>
+<h2>Quick start</h2>
+<pre><code>go install github.com/Akashdeep-Patra/icm-agent-memory/cmd/icm@latest
+cd your-project
+icm init --harness auto
+icm session
+</code></pre>
+<h2>Links</h2>
+<p>Repository: <a href="https://github.com/Akashdeep-Patra/icm-agent-memory">GitHub</a><br>
+Release: <a href="https://github.com/Akashdeep-Patra/icm-agent-memory/releases/tag/v1.3.1">v1.3.1</a></p>
+</article>
+</body>
+</html>
