@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How icm keeps important lessons from being lost</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Home</a></nav>
+<article>
+<h1>How icm keeps important lessons from being lost</h1>
+<p><code>icm</code> caps <code>LESSONS.md</code> by lines. Old lessons can drop when the cap is reached. The cap is 100 lines by default, including two header lines.</p>
+<h2>Scoring</h2>
+<p>Trimming uses a local score:</p>
+<ul>
+<li><code>[pinned]</code> adds 1000.</li>
+<li>Each distinct important phrase adds 10.</li>
+<li>Equal scores keep newer lessons.</li>
+<li>Selected lessons stay in original order.</li>
+</ul>
+<p>Important phrases include <code>must</code>, <code>never</code>, <code>security</code>, <code>migration</code>, <code>rollback</code>, and <code>root cause</code>.</p>
+<h2>Pinning</h2>
+<p>Use <code>icm remember --pin "text" stage</code> for critical lessons. The pin marker protects them during trimming.</p>
+<h2>Locking</h2>
+<p>All lesson writers use <code>graphify-out/memory/LESSONS.lock</code>. This includes manual saves, guide runs, automatic runs, and init placeholder creation.</p>
+<h2>Audit entries</h2>
+<p>Audit JSON lines are compacted to stay within 256 KiB. Long strings are truncated and the entry is marked <code>truncated</code>.</p>
+<h2>Usage</h2>
+<pre><code>icm remember --pin "Never delete production data" 05-reflection
+icm recall
+</code></pre>
+</article>
+</body>
+</html>
